@@ -347,4 +347,324 @@
       <p>L'efficienza di un algoritmo di compressione viene solitamente giudicata dal bit-rate finale che riesce a ottenere. Al contrario, il tasso di compressione è una metrica variabile, poiché dipende sia dalla frequenza di campionamento che dal numero di bit del segnale in ingresso (ad esempio, un CD audio standard è prodotto a 44,1 kHz e 16 bit per canale).</p>
       <p>La qualità effettiva di un file MP3 non è determinata solo dal bitrate impostato, ma anche dalla raffinatezza dell'encoder e dalla complessità del segnale da codificare.</p>
       <ul>
-        <li>Sebbene <strong>128 kbit/s</strong> sia
+<li>Sebbene <strong>128 kbit/s</strong> sia spesso considerata una soglia soddisfacente, la qualità a questo livello non eguaglia quella di un CD.</li>
+        <li>Buoni codificatori offrono una resa accettabile già tra <strong>128 e 160 kbit/s</strong>, ma la trasparenza acustica ottimale si ottiene generalmente tra <strong>160 e 192 kbit/s</strong>.</li>
+        <li>Un encoder di scarsa qualità è riconoscibile anche a bitrate massimi (<strong>320 kbit/s</strong>): una buona codifica a 128 kbit/s prodotta da un algoritmo superiore risulta acusticamente preferibile a un file a 192 kbit/s generato da un software scadente.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Slide 3 -->
+  <section class="slide" data-slide="3">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="slide-tag">Slide 3 / 13</div>
+        <h2>Lossy o Lossless (WAV)?</h2>
+      </div>
+      <p>Una caratteristica importante dell'MP3 è la <strong>perdita di dati (lossy)</strong> dovuta alla compressione: si rimuove informazione dal file audio originale allo scopo di risparmiare spazio. Nei moderni codificatori MP3 gli algoritmi più efficaci fanno di tutto per assicurare che i suoni rimossi siano quelli non rilevabili o rilevati meno dall'orecchio umano.</p>
+      <div class="card">
+        <h3>FLAC (Free Lossless Audio Codec)</h3>
+        <p>Codec audio con compressione dati <strong>"senza perdita"</strong>: a differenza delle codifiche lossy come MP3 o AAC, non rimuove alcuna informazione dal flusso audio originale.</p>
+        <p>Mantiene la purezza assoluta del suono e garantisce l'integrità totale del segnale, risultando ideale per sistemi professionali e archiviazione sicura. Dal dicembre 2008 prestigiose case discografiche di musica classica (come Deutsche Grammophon) hanno reso disponibili cataloghi storici in formato FLAC. Oggi il FLAC è il formato <strong>"Master"</strong> di conservazione da cui derivare i file MP3 per la distribuzione veloce o l'uso quotidiano.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4 -->
+  <section class="slide" data-slide="4">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="slide-tag">Slide 4 / 13</div>
+        <h2>Binario e Bit-Rate</h2>
+      </div>
+      <p>Il bit-rate è il numero di unità binarie che fluiscono al secondo ed è variabile per i file MP3. La regola generale è che maggiore è il bit rate, più informazione è possibile includere dall'originale e maggiore è la qualità del file audio compresso.</p>
+      <p>Attualmente le codifiche dei file MP3 fissano un tasso di compressione equivalente per tutto il file audio.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Bit-rate MPEG Audio Layer III (MP3)</h3>
+          <p>32, 40, 48, 64, 80, 96, 112, <strong>128</strong> (abbastanza buono), 160, 192, 224, 256, <strong>320 kbit/s</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>Frequenze di campionamento disponibili</h3>
+          <p><strong>32</strong>, <strong>44,1</strong> e <strong>48 kHz</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5 -->
+  <section class="slide" data-slide="5">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="slide-tag">Slide 5 / 13</div>
+        <h2>Scelta professionale standard: LAME</h2>
+      </div>
+      <p>Nonostante la nascita di nuovi formati, nel 2026 <strong>LAME</strong> (<em>LAME Ain't an MP3 Encoder</em>) si conferma lo standard d'oro per la compressione psicoacustica e la fedeltà sonora del formato MP3.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Precisione Psicoacustica</h3>
+          <p>Algoritmi aggiornati (Build 3.101+) che eliminano gli artefatti metallici sulle alte frequenze.</p>
+        </div>
+        <div class="card">
+          <h3>VBR Avanzato</h3>
+          <p>Gestione del Variable Bitrate per risparmiare spazio nei silenzi e spingere la qualità nei passaggi orchestrali complessi.</p>
+        </div>
+        <div class="card">
+          <h3>Compatibilità Totale</h3>
+          <p>Leggibile su qualsiasi dispositivo, dai player web ai sistemi automotive legacy.</p>
+        </div>
+      </div>
+      <h3>Passiamo alla pratica (segnale stereo CD: 44,1 kHz e 2 × 16 bit, 1 byte = 8 bit)</h3>
+      <div class="formula">
+        44.100 Hz × 2 (canali stereo) × 16 (bit) = <strong>1.411.200 bit/sec</strong> = <strong>1.411,2 kbit/s</strong><br>
+        Max bit-rate MP3: <strong>320 kbit/s</strong> (compressione 1:4) — <strong>+ bit-rate = - compressione = + fedeltà sonora</strong>
+      </div>
+      <p>La riduzione del segnale stereo avviene affidando all'algoritmo psico-acustico del codec la selezione delle informazioni audio "non rilevanti".</p>
+    </div>
+  </section>
+
+  <!-- Slide 6 -->
+  <section class="slide" data-slide="6">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="slide-tag">Slide 6 / 13</div>
+        <h2>Bitrate di LAME</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>VBR = Bitrate Variabile</h3>
+          <p><strong>DINAMISMO E FEDELTÀ</strong></p>
+          <p>Analizza la complessità della forma d'onda frame per frame: il bitrate aumenta durante un assolo complesso e si riduce nei silenzi, offrendo trasparenza acustica con il minor peso possibile.</p>
+        </div>
+        <div class="card">
+          <h3>CBR = Bitrate Costante</h3>
+          <p><strong>STABILITÀ E COMPATIBILITÀ</strong></p>
+          <p>Mantiene lo stesso flusso di dati per tutta la durata del brano indipendentemente dalla complessità sonora. Ideale per streaming radiofonico e dispositivi hardware legacy con flusso dati lineare.</p>
+        </div>
+        <div class="card">
+          <h3>ABR = Bitrate Medio</h3>
+          <p><strong>L'EQUILIBRIO STATISTICO</strong></p>
+          <p>Varia il flusso di dati cercando di mantenere una media prefissata sull'intera durata del file; oggi viene spesso superato dagli algoritmi VBR di ultima generazione.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7 -->
+  <section class="slide" data-slide="7">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="slide-tag">Slide 7 / 13</div>
+        <h2>Il segreto della "trasparenza"</h2>
+      </div>
+      <p>Un file VBR (settato su LAME al preset <strong>-V 0</strong>) suona indistinguibile da un file CBR a <strong>320 kbit/s</strong>, pur pesando spesso il <strong>20–30% in meno</strong>, perché risparmia bit dove l'orecchio non li sentirebbe e li concentra dove la musica è complessa.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>CBR a 320 ("Forza bruta")</h3>
+          <p>Flusso statico: allocazione massimale costante dei dati indipendentemente dalla complessità del segnale, spesso inefficiente nei passaggi a bassa dinamica.</p>
+        </div>
+        <div class="card">
+          <h3>VBR ("Intelligenza")</h3>
+          <p>Flusso dinamico: modula il bitrate in tempo reale con modellazione psicoacustica, assicurando trasparenza dove la densità armonica lo richiede e ottimizzando la banda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8 -->
+  <section class="slide" data-slide="8">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="slide-tag">Slide 8 / 13</div>
+        <h2>L'Algoritmo e il Tempo: Codec "veloci" vs "lenti"</h2>
+      </div>
+      <p>In passato, con CPU limitate, scegliere un codec "veloce" era una necessità hardware per evitare tempi di elaborazione biblici. I pionieri come <strong>Blade</strong>, <strong>QDesign</strong> e lo storico <strong>Xing</strong> usavano modelli psicoacustici semplificati, sacrificando porzioni dello spettro armonico con fedeltà medio-bassa (valore oggi solo didattico).</p>
+      <p>L'eccellenza attuale è data da motori "lenti" come <strong>LAME</strong> e il moderno <strong>Fraunhofer FDK</strong>, che eseguono analisi spettrali profonde e ottimizzazioni iterative per preservare dinamica e trasparenza Hi-Res.</p>
+      <p>Oggi la velocità si gioca sulla <strong>bassa latenza</strong> di trasmissione: codec come <strong>OPUS</strong> e <strong>AAC-LD (Low Delay)</strong> guidano streaming live, gaming e comunicazioni professionali in pochi millisecondi.</p>
+    </div>
+  </section>
+
+  <!-- Slide 9 -->
+  <section class="slide" data-slide="9">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="slide-tag">Slide 9 / 13</div>
+        <h2>Ricapitolando: i codec in ordine di creazione</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>I Pionieri dell'Agilità ("Veloci")</h3>
+          <p><strong>Riferimenti:</strong> Blade, QDesign, Xing.</p>
+          <p>Modelli psicoacustici semplificati per macchine datate; spettro armonico ridotto e fedeltà medio-bassa (uso odierno puramente accademico).</p>
+        </div>
+        <div class="card">
+          <h3>I Motori di Precisione ("Lenti")</h3>
+          <p><strong>Standard 2026:</strong> LAME, Fraunhofer FDK.</p>
+          <p>Analisi spettrali profonde e cicli iterativi che modellano il suono preservando dinamica e trasparenza per archiviazione e Hi-Res.</p>
+        </div>
+        <div class="card">
+          <h3>Agilità a Bassa Latenza</h3>
+          <p><strong>Protagonisti 2026:</strong> OPUS, AAC-LD (Low Delay).</p>
+          <p>Codifica in pochi millisecondi per streaming live, gaming e VoIP spaziali, superando i vecchi codec veloci degli anni '90.</p>
+        </div>
+      </div>
+      <p style="margin-top: 16px;">Un encoder approssimativo introduce facilmente artefatti digitali (micro-distorsioni, pre-echo, anomalie metalliche) dovuti a quantizzazione errata delle frequenze, accentuati da sorgenti degradate o bitrate insufficiente.</p>
+    </div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide" data-slide="10">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="slide-tag">Slide 10 / 13</div>
+        <h2>Bitrate, peso e fedeltà: IL PUNTO DI EQUILIBRIO</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Soglia d'ingresso: 128 kbit/s</h3>
+          <p>Standard minimo per ascolto "social" o anteprima (~1 MB al minuto con codec moderno); compromesso per il web, ma punto di partenza per l'ascolto critico.</p>
+        </div>
+        <div class="card">
+          <h3>Alta Fedeltà: 256 – 320 kbit/s</h3>
+          <p>A 256 kbit/s (~2 MB al minuto) occupa circa 1/5 di un WAV originale mantenendo trasparenza indistinguibile dal CD; oltre questa soglia si entra nell'ascolto professionale.</p>
+        </div>
+        <div class="card">
+          <h3>L'eredità dei 64 kbit/s</h3>
+          <p>Oggi insufficiente per la musica: perdita di brillantezza e dinamica schiacciata indipendentemente dalla qualità del codec.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 18px;">
+        <h3>Artefatti digitali</h3>
+        <p style="margin-bottom: 0;">Encoder approssimativi o bitrate errati generano impurità come <em>aliasing</em> (distorsione delle alte frequenze) o "riverbero metallico" da cattiva quantizzazione, evidenti nei transienti d'attacco (es. colpo di batteria) soprattutto con sorgenti non perfette o poca profondità di calcolo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide" data-slide="11">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="slide-tag">Slide 11 / 13</div>
+        <h2>Psicoacustica applicata — OGNI GENERE IL SUO BIT RATE</h2>
+      </div>
+      <p>Densità armonica ed estensione delle frequenze variano molto tra i generi musicali, influenzando il lavoro dell'encoder.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Musica Classica: Dinamiche</h3>
+          <p>L'ampia gamma dinamica (dal pianissimo al fortissimo) richiede bitrate elevato per preservare il "respiro" della sala e i riverberi naturali.</p>
+        </div>
+        <div class="card">
+          <h3>Rock e Pop: Timbri Sintetici</h3>
+          <p>A 128 kbit/s emergono limiti per sintetizzatori, chitarre distorte e voci processate; servono almeno 192–256 kbit/s per piatti della batteria e presenza vocale.</p>
+        </div>
+        <div class="card">
+          <h3>Jazz e Lirica: Alta Fedeltà</h3>
+          <p>Nel Jazz i piatti producono armonici complessi e transienti rapidi; nella Lirica l'estensione vocale richiede 320 kbit/s o preferibilmente formato Lossless (FLAC).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide" data-slide="12">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="slide-tag">Slide 12 / 13</div>
+        <h2>Variazioni e derivazioni del formato MP3</h2>
+      </div>
+      <ul>
+        <li><strong>MPEG-1 Audio Layer III (Lo Standard):</strong> formato classico con frequenze di 32, 44,1 e 48 kHz e bitrate fino a 320 kbit/s.</li>
+        <li><strong>MPEG-2/2.5 Audio Layer III (LSF - Low Sampling Frequency):</strong> frequenze molto basse (fino a 8 kHz) per compressione della voce o estremo risparmio di banda a scapito della fedeltà musicale.</li>
+        <li><strong>MP3 Surround:</strong> codifica audio multicanale (5.1) con retrocompatibilità stereo, diffusione limitata rispetto ad AAC.</li>
+        <li><strong>mp3PRO:</strong> tecnologia Spectral Band Replication (SBR) per bassi bitrate (64 kbit/s), oggi obsoleta e superata da AAC e FLAC.</li>
+      </ul>
+      <p>L'MP3 resta celebre per la distribuzione veloce e la compatibilità universale, ma conservazione del patrimonio sonoro e produzione professionale convergono sul formato <strong>FLAC</strong> (lossless), lasciando all'MP3 il ruolo di formato di servizio per l'ascolto quotidiano.</p>
+    </div>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide" data-slide="13">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div class="slide-tag">Slide 13 / 13</div>
+        <h2>Laboratorio di ascolto: IL BITRATE ALLA PROVA</h2>
+      </div>
+      <p>Esploriamo gli effetti della compressione lossy sulla percezione sonora: l'MP3 riduce il peso eliminando informazioni ritenute "meno udibili", ma a bitrate bassi il degrado diventa evidente.</p>
+      <p>Brano scelto: <strong>"Money" dei Pink Floyd</strong> (transienti complessi come rumori metallici e registratori di cassa, ampio spettro di frequenze). Campioni generati da master ad alta risoluzione con ricampionamento <strong>r8brain free</strong> ed encoder <strong>LAME Quality: 0 (slowest/best)</strong>. Si consiglia l'ascolto con cuffie di buona qualità.</p>
+      <p><strong>Clicca sul nome del file per avviare l'ascolto:</strong></p>
+
+      <div class="audio-list">
+        <div class="audio-item">
+          <a class="audio-link" href="https://drive.google.com/file/d/1s3h3DLzlzoYqR-T1NHGQYICGNXFkGlo6/view" target="_blank" rel="noopener noreferrer">Ascolta Money 320kbps_VBR</a>
+          <p class="audio-note"><strong>Cosa osservare:</strong> La naturalezza dei piatti della batteria e la nitidezza del riverbero sugli effetti delle monete.</p>
+        </div>
+
+        <div class="audio-item">
+          <a class="audio-link" href="https://drive.google.com/file/d/1UPdtOZpMosqXpGfS3ajrQ5j2DeAo_vQv/view" target="_blank" rel="noopener noreferrer">Ascolta Money 128kbps_CBR</a>
+          <p class="audio-note"><strong>Cosa osservare:</strong> Una sottile "opacità" del suono; le alte frequenze perdono leggermente brillantezza.</p>
+        </div>
+
+        <div class="audio-item">
+          <a class="audio-link" href="https://drive.google.com/file/d/15fJPt9NndRiecCVCBwkEOUOVpJeyQRNE/view" target="_blank" rel="noopener noreferrer">Ascolta Money 64kbps CBR</a>
+          <p class="audio-note"><strong>Cosa osservare:</strong> Evidenti artefatti digitali. Il suono appare "compresso", metallico e privo di profondità spaziale.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 22px;">
+        <h3>L'orecchio del musicista nell'era Digitale</h3>
+        <p>Conservazione del patrimonio e produzione professionale convergono verso il <strong>FLAC</strong> (lossless), mentre l'<strong>MP3</strong> svolge il ruolo di diffusione universale e ascolto quotidiano con bitrate elevati e algoritmi di precisione come LAME.</p>
+        <p style="margin-bottom: 0;">Bit-rate e algoritmo sono strumenti al servizio del messaggio musicale: la sfida è scegliere lo standard adeguato al contesto... buon MP3 a tutti.<br><strong>Fabrizio Gorni</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="side-arrows" aria-label="Navigazione slide">
+    <button class="side-arrow-btn" id="sidePrevBtn" type="button" title="Slide precedente">&#8249;</button>
+    <button class="side-arrow-btn" id="sideNextBtn" type="button" title="Slide successiva">&#8250;</button>
+  </div>
+
+</div>
+
+<div class="controls">
+  <button class="btn" id="prevBtn" type="button">Precedente</button>
+  <span class="counter" id="counter">1 / 13</span>
+  <button class="btn" id="nextBtn" type="button">Successiva</button>
+</div>
+
+<script>
+  (function () {
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const prevBtn = document.getElementById('sidePrevBtn');
+    const nextBtn = document.getElementById('sideNextBtn');
+    const counter = document.getElementById('counter');
+    let current = 0;
+
+    function showSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      slides[current].scrollTop = 0;
+      if (counter) {
+        counter.textContent = (current + 1) + ' / ' + slides.length;
+      }
+      if (prevBtn) prevBtn.disabled = current === 0;
+      if (nextBtn) nextBtn.disabled = current === slides.length - 1;
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(current - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(current + 1); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        showSlide(current + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        showSlide(current - 1);
+      }
+    });
+
+    showSlide(0);
+  })();
+</script>
+</body>
+</html>
