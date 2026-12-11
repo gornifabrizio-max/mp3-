@@ -65,20 +65,16 @@
   }
 
   .cover {
-    position: relative;
-    display: flex;
+display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 44px;
     align-items: center;
-    justify-content: flex-start;
-    min-height: calc(100vh - 120px);
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--border);
   }
 
   .cover-media {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
+display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .cover-media::after {
@@ -89,9 +85,9 @@
   }
 
   .cover-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .cover > div:last-child {
